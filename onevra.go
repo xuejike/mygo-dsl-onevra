@@ -92,6 +92,24 @@ func Specs() []ext.Spec {
 		TreeItemSpec(),
 		TableSpec(),
 		TableVirtualizedSpec(),
+		// 第二批：设置与展示
+		SettingsSpec(),
+		HoneycombSpec(),
+		CardStackSpec(),
+		CarouselSpec(),
+		FloatingButtonGroupSpec(),
+		AvatarGroupSpec(),
+		PixelGridSpec(),
+		// 第二批：数据可视化
+		ChartSpec(),
+		RelationGraphSpec(),
+		TreeGraphSpec(),
+		FlowGraphSpec(),
+		// 第二批：交互与背景
+		CommandPaletteSpec(),
+		ConversationSpec(),
+		GestureSpec(),
+		ShaderBackgroundSpec(),
 	}
 }
 
@@ -155,6 +173,11 @@ func SwitchSpec() ext.Spec {
 			if p, ok := n.ModelPtr().(*bool); ok {
 				ptr = p
 			}
+			// 未绑定 v-model 时用帧内临时值，避免上游 Switch 对 nil 解引用
+			if ptr == nil {
+				tmp := false
+				ptr = &tmp
+			}
 			var opts []components.SwitchOptions
 			if n.Bool("hide-label") {
 				opts = append(opts, components.SwitchOptions{HideLabel: true})
@@ -179,10 +202,8 @@ func TabsSpec() ext.Spec {
 		Slots:     []string{"tab"},
 		Container: true,
 		Render: func(c *ui.Context, n *ext.Node) {
-			var selected *int
-			if p, ok := n.ModelPtr().(*int); ok {
-				selected = p
-			}
+			// 上游 Tabs 解引用 selected，未绑定 v-model 时用帧内临时值
+			selected := intPtr(n)
 			// 标签：优先 labels 属性，否则取 <tab> 子节点文本
 			labels := n.Strings("labels")
 			if len(labels) == 0 {
