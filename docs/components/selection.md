@@ -63,6 +63,21 @@
 <onevra:select v-model="quality" :options="['低', '中', '高']" />
 ```
 
+## native-select
+
+原生选择器（操作系统菜单）。与 `select` 的区别是使用操作系统原生菜单而非自定义弹出层。
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `options` | string[] | 选项列表 |
+| `disabled-options` | string[] | 禁用选项：`:disabled-options="['低']"` |
+
+- **v-model**：`string`
+
+```vue
+<onevra:native-select v-model="priority" :options="['低', '中', '高']" />
+```
+
 ## number-input
 
 数值输入（带步进按钮），支持拖动刷洗。

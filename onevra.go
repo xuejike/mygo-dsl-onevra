@@ -110,6 +110,10 @@ func Specs() []ext.Spec {
 		ConversationSpec(),
 		GestureSpec(),
 		ShaderBackgroundSpec(),
+		// 补全组件
+		IconSpec(),
+		NativeSelectSpec(),
+		TreeVirtualizedSpec(),
 	}
 }
 

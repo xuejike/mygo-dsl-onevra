@@ -58,6 +58,20 @@
 <onevra:file-icon name="archive.zip" />
 ```
 
+## icon
+
+图标（命名图标或 SVG 资源）。继承文本颜色和字体大小。
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `name` | string | 图标名称（如 `lucide.Search`） |
+| `size` | float | 尺寸（DIP），缺省继承字体大小 |
+| `label` | string | 可访问标签 |
+
+```vue
+<onevra:icon name="lucide.Search" size="24" label="搜索" />
+```
+
 ## list
 
 虚拟列表：按 `count` 逐项构建，子节点在每项上下文中渲染，可用作用域变量 `i`（行号）。
@@ -113,6 +127,33 @@
   </onevra:tree-item>
   <onevra:tree-item label="README.md" />
 </onevra:tree>
+```
+
+## tree-virtualized
+
+虚拟化树：适用于大数据量树形结构。使用 `<node>` 子节点声明节点，通过 `parent` 属性组装层级。
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `height` | float | 容器高度（DIP），缺省自适应 |
+
+- **槽子节点**：`<node>` 声明节点
+
+**node** 属性：
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `label` | string | 节点文字 |
+| `parent` | string | 父节点 ID（缺省为根节点） |
+
+```vue
+<onevra:tree-virtualized height="400">
+  <node label="src">
+    <node label="main.go" />
+    <node label="util.go" />
+  </node>
+  <node label="README.md" />
+</onevra:tree-virtualized>
 ```
 
 ## table

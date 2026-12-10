@@ -120,6 +120,36 @@ func FileIconSpec() ext.Spec {
 	}
 }
 
+// IconSpec onevra 图标（命名图标或 SVG 资源）。
+func IconSpec() ext.Spec {
+	return ext.Spec{
+		Tag:         "icon",
+		Constructor: "Icon",
+		Props: []ext.Prop{
+			{Name: "name", Type: ext.String},
+			{Name: "size", Type: ext.Float},
+			{Name: "label", Type: ext.String},
+		},
+		Render: func(c *ui.Context, n *ext.Node) {
+			name := n.Str("name")
+			if name == "" {
+				return
+			}
+			svg := n.SVG("", name)
+			if svg == nil {
+				return
+			}
+			el := components.Icon(c, svg)
+			if size := n.Float("size"); size > 0 {
+				el.Size(float32(size), float32(size))
+			}
+			if label := n.Str("label"); label != "" {
+				el.Label(label)
+			}
+		},
+	}
+}
+
 // ListSpec onevra 列表。
 func ListSpec() ext.Spec {
 	return ext.Spec{
@@ -253,6 +283,90 @@ func TableVirtualizedSpec() ext.Spec {
 				if n.Children != nil {
 					n.WithScope(map[string]any{"row": row, "col": col}, n.Children)
 				}
+			})
+		},
+	}
+}
+
+// TreeVirtualizedSpec onevra 虚拟化树（大数据量树形结构）。
+// <node> 子节点用 parent 属性组装层级；子树作为行内容，缺省渲染 label。
+func TreeVirtualizedSpec() ext.Spec {
+	return ext.Spec{
+		Tag:         "tree-virtualized",
+		Constructor: "TreeVirtualized",
+		Props: []ext.Prop{
+			{Name: "height", Type: ext.Float},
+		},
+		Slots: []string{"node"},
+		Render: func(c *ui.Context, n *ext.Node) {
+			children := n.SlotChildren("node")
+			if len(children) == 0 {
+				return
+			}
+			// 组装扁平节点为树结构
+			type nodeData struct {
+				id     string
+				label  string
+				parent string
+				render func()
+			}
+			nodes := make([]nodeData, 0, len(children))
+			nodeMap := make(map[string]*nodeData)
+			for i, ch := range children {
+				id := childID(ch, "node", i)
+				nd := nodeData{
+					id:     id,
+					label:  childStrOr(ch, "label", id),
+					parent: childStr(ch, "parent"),
+				}
+				if ch.HasChildren && ch.Render != nil {
+					render := ch.Render
+					nd.render = func() { render() }
+				}
+				nodes = append(nodes, nd)
+				nodeMap[id] = &nodes[len(nodes)-1]
+			}
+			// 找出根节点
+			roots := make([]string, 0)
+			for _, nd := range nodes {
+				if nd.parent == "" || nodeMap[nd.parent] == nil {
+					roots = append(roots, nd.id)
+				}
+			}
+			// 构建 children 函数
+			childrenOf := make(map[string][]string)
+			for _, nd := range nodes {
+				if nd.parent != "" {
+					if _, ok := nodeMap[nd.parent]; ok {
+						childrenOf[nd.parent] = append(childrenOf[nd.parent], nd.id)
+					}
+				}
+			}
+			getChildren := func(id string) []string {
+				return childrenOf[id]
+			}
+			// 状态管理
+			root := ui.Box(c).FillWidth().MinWidth(0)
+			if h := n.Float("height"); h > 0 {
+				root.Height(float32(h))
+			} else {
+				root.Grow(1).MinHeight(0)
+			}
+			state := ui.Local(root, "onevra.dsl.tree-virtualized", func() components.TreeVirtualizedState[string] {
+				return components.TreeVirtualizedState[string]{}
+			})
+			root.Children(func() {
+				components.TreeVirtualized(c, state, roots, getChildren, func(id string) {
+					nd := nodeMap[id]
+					if nd == nil {
+						return
+					}
+					if nd.render != nil {
+						nd.render()
+					} else {
+						components.Text(c, nd.label).SingleLine()
+					}
+				})
 			})
 		},
 	}

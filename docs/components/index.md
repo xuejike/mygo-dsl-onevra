@@ -35,6 +35,7 @@
 | `switch` ★ | 开关 |
 | `radio` | 单选按钮（字符串组值） |
 | `select` | 下拉选择 |
+| `native-select` | 原生选择器（操作系统菜单） |
 | `number-input` ★ | 数值输入 |
 | `slider` | 滑块 |
 | `rating` | 评分 |
@@ -70,8 +71,10 @@
 | `avatar` | 头像 |
 | `image` / `image-compare` | 图像 / 图像对比 |
 | `file-icon` | 文件图标 |
+| `icon` | 图标（命名图标） |
 | `list` / `grid-view` | 列表 / 网格视图 |
 | `tree` / `tree-item` | 树 |
+| `tree-virtualized` | 虚拟化树（大数据量） |
 | `table` / `table-virtualized` | 表格 / 虚拟化表格 |
 
 ## 进阶组件

@@ -1,0 +1,83 @@
+# mygo-dsl-onevra
+
+> onevra 组件的 mygo-dsl 扩展库。导入即注册 onevra: 命名空间，用 .mgv 模板驱动 60+ 个 onevra 桌面 UI 组件。
+
+## 项目概述
+
+mygo-dsl-onevra 是 [onevra](https://github.com/oneo-me/onevra) 组件库的 [mygo-dsl](https://xuejike.github.io/mygo-dsl/) 扩展库。
+
+导入即完成三件事：
+1. 声明 `onevra` 扩展命名空间（模板中可用 `onevra:` 前缀标签）
+2. 注册 60+ 个 onevra 组件的声明式 Spec
+3. 注册 `"onevra"` 主题（模板 `theme="onevra"` 使用）
+
+```go
+import _ "github.com/xuejike/mygo-dsl-onevra"
+```
+
+## 文档索引
+
+### 指南
+
+- [简介](./docs/guide/introduction.md): 项目定位、三个项目的关系、数据流
+- [快速上手](./docs/guide/getting-started.md): 安装、导入、最小示例
+- [约定](./docs/guide/conventions.md): 属性、v-model、事件通用约定
+- [命名空间](./docs/guide/namespace.md): onevra: 前缀、compat 覆盖层
+- [槽子节点](./docs/guide/slot-children.md): 结构化数据声明协议
+
+### 组件
+
+- [组件总览](./docs/components/index.md): 全部组件速查表
+- [操作与导航](./docs/components/actions-nav.md): button, menu, tabs, sidebar, breadcrumbs
+- [文本输入](./docs/components/text-input.md): text-box, tag-input, rich-text
+- [选择与数值](./docs/components/selection.md): select, slider, calendar, color-picker
+- [反馈与浮层](./docs/components/feedback.md): dialog, popover, toasts, stepper
+- [布局](./docs/components/layout.md): split, accordion, scroll-view
+- [内容](./docs/components/content.md): table, tree, grid-view, avatar
+- [设置页](./docs/components/settings.md): settings 组件（搜索/分类/分组）
+- [展示组件](./docs/components/showcase.md): honeycomb, card-stack, carousel
+- [数据可视化](./docs/components/datavis.md): chart, relation-graph, tree-graph, flow-graph
+- [交互与背景](./docs/components/interactive.md): command-palette, conversation, shader-background
+
+## 组件分类
+
+| 分类 | 数量 | 代表组件 |
+|------|------|---------|
+| 操作与导航 | 11 | `button` `menu` `tabs` `sidebar` |
+| 文本输入 | 4 | `text-box` `tag-input` `rich-text` |
+| 选择与数值 | 12 | `select` `slider` `calendar` `color-picker` |
+| 反馈与浮层 | 11 | `dialog` `popover` `toasts` `stepper` |
+| 布局 | 5 | `split` `accordion` `scroll-view` |
+| 内容 | 10 | `table` `tree` `grid-view` `avatar` |
+| 设置页 | 1 | `settings` |
+| 展示组件 | 6 | `honeycomb` `card-stack` `carousel` |
+| 数据可视化 | 4 | `chart` `relation-graph` `tree-graph` `flow-graph` |
+| 交互与背景 | 4 | `command-palette` `conversation` `shader-background` |
+
+## 项目关系
+
+```
+┌─────────────────────────────────────────────────────┐
+│                    宿主 Go 应用                       │
+│   dsl.Load(...).Render(c, "page")                   │
+└───────────────┬─────────────────────────────────────┘
+                │
+    ┌───────────▼───────────┐
+    │       mygo-dsl        │  Vue 风格 .mgv 模板 DSL
+    └───────────┬───────────┘
+                │ ext.Spec 扩展协议
+    ┌───────────▼────────────────┐
+    │      mygo-dsl-onevra       │  本库：onevra: 命名空间组件映射
+    └───────────┬────────────────┘
+                │
+    ┌───────────▼───────────┐         ┌───────────────────┐
+    │        onevra         │  构建于  │       mygo        │
+    │   （桌面 UI 组件库）    │ ───────► │  （Go UI 框架）    │
+    └───────────────────────┘         └───────────────────┘
+```
+
+## 相关链接
+
+- 文档站：https://xuejike.github.io/mygo-dsl-onevra/
+- GitHub：https://github.com/xuejike/mygo-dsl-onevra
+- 核心 DSL：[mygo-dsl](../mygo-dsl/)

@@ -119,6 +119,36 @@ func SelectSpec() ext.Spec {
 	}
 }
 
+// NativeSelectSpec onevra 原生选择器（操作系统菜单）。
+func NativeSelectSpec() ext.Spec {
+	return ext.Spec{
+		Tag:         "native-select",
+		Constructor: "NativeSelect",
+		Props: []ext.Prop{
+			{Name: "options", Type: ext.Strings},
+			{Name: "disabled-options", Type: ext.Strings},
+		},
+		Models: []ext.Model{{Type: ext.ModelString}},
+		Render: func(c *ui.Context, n *ext.Node) {
+			selected := strPtr(n)
+			options := n.Strings("options")
+			disabledSet := make(map[string]bool)
+			for _, d := range n.Strings("disabled-options") {
+				disabledSet[d] = true
+			}
+			nativeOpts := make([]components.NativeSelectOption[string], 0, len(options))
+			for _, opt := range options {
+				nativeOpts = append(nativeOpts, components.NativeSelectOption[string]{
+					Value:    opt,
+					Label:    opt,
+					Disabled: disabledSet[opt],
+				})
+			}
+			components.NativeSelect(c, selected, nativeOpts)
+		},
+	}
+}
+
 // SliderSpec onevra 滑块。
 func SliderSpec() ext.Spec {
 	return ext.Spec{
