@@ -1,0 +1,932 @@
+<template name="showcase" theme="onevra">
+  <row fill>
+    <!-- 左侧导航 -->
+    <onevra:sidebar width="180">
+      <onevra:sidebar-section label="基础组件">
+        <onevra:sidebar-item label="操作与导航" :selected="tab == 0" @click="tab = 0" />
+        <onevra:sidebar-item label="文本输入" :selected="tab == 1" @click="tab = 1" />
+        <onevra:sidebar-item label="选择与数值" :selected="tab == 2" @click="tab = 2" />
+        <onevra:sidebar-item label="反馈与浮层" :selected="tab == 3" @click="tab = 3" />
+        <onevra:sidebar-item label="布局" :selected="tab == 4" @click="tab = 4" />
+        <onevra:sidebar-item label="内容" :selected="tab == 5" @click="tab = 5" />
+      </onevra:sidebar-section>
+      <onevra:sidebar-section label="进阶组件">
+        <onevra:sidebar-item label="设置面板" :selected="tab == 6" @click="tab = 6" />
+        <onevra:sidebar-item label="展示组件" :selected="tab == 7" @click="tab = 7" />
+        <onevra:sidebar-item label="数据可视化" :selected="tab == 8" @click="tab = 8" />
+        <onevra:sidebar-item label="交互与背景" :selected="tab == 9" @click="tab = 9" />
+      </onevra:sidebar-section>
+    </onevra:sidebar>
+
+    <!-- 右侧内容区 -->
+    <column grow="1" padding="16" gap="12">
+      <onevra:scroll-view grow="1" min-height="0">
+
+        <!-- ==================== Tab 0: 操作与导航 ==================== -->
+        <column v-if="tab == 0" gap="16">
+          <onevra:text font-size="20">操作与导航</onevra:text>
+          <divider />
+
+          <!-- button -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">button（按钮）</onevra:text>
+            <row gap="8" padding="8">
+              <button variant="primary" @click="onButtonClick">主要 ({{ buttonClicked }})</button>
+              <button variant="outline">轮廓</button>
+              <button variant="secondary">次要</button>
+              <button variant="ghost">幽灵</button>
+              <button disabled>禁用</button>
+            </row>
+          </section>
+
+          <!-- icon-button -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">icon-button（图标按钮）</onevra:text>
+            <row gap="8" padding="8">
+              <onevra:icon-button tooltip="添加" />
+              <onevra:icon-button tooltip="搜索" />
+              <onevra:icon-button disabled tooltip="禁用" />
+            </row>
+          </section>
+
+          <!-- toggle-button -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">toggle-button（切换按钮）</onevra:text>
+            <row gap="8" padding="8">
+              <onevra:toggle-button v-model="toggleState" label="切换" />
+              <onevra:text>状态: {{ toggleState }}</onevra:text>
+            </row>
+          </section>
+
+          <!-- hold-to-confirm -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">hold-to-confirm（长按确认）</onevra:text>
+            <row gap="8" padding="8">
+              <onevra:hold-to-confirm label="长按确认" @confirm="onHoldComplete" />
+            </row>
+          </section>
+
+          <!-- menu -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">menu（菜单按钮）</onevra:text>
+            <row gap="8" padding="8">
+              <onevra:menu label="操作" @select="onMenuSelect">
+                <menu-item>编辑</menu-item>
+                <menu-item>复制</menu-item>
+                <menu-separator />
+                <menu-item>删除</menu-item>
+              </onevra:menu>
+              <onevra:text v-if="menuAction">选择了: {{ menuAction }}</onevra:text>
+            </row>
+          </section>
+
+          <!-- context-menu -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">context-menu（右键菜单）</onevra:text>
+            <row padding="8">
+              <onevra:context-menu>
+                <anchor>
+                  <column padding="12" width="200" height="60">
+                    <onevra:text>右键此区域</onevra:text>
+                    <onevra:text font-size="12" color="text-muted">弹出上下文菜单</onevra:text>
+                  </column>
+                </anchor>
+                <menu-item>选项 A</menu-item>
+                <menu-item>选项 B</menu-item>
+                <menu-separator />
+                <menu-item>选项 C</menu-item>
+              </onevra:context-menu>
+            </row>
+          </section>
+
+          <!-- tabs -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">tabs（标签页）</onevra:text>
+            <column gap="8" padding="8">
+              <tabs :labels="['标签一', '标签二', '标签三']" />
+              <tabs :labels="['分段A', '分段B', '分段C']" segmented />
+            </column>
+          </section>
+
+          <!-- breadcrumbs -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">breadcrumbs（面包屑）</onevra:text>
+            <row padding="8">
+              <onevra:breadcrumbs :items="['首页', '文档', '组件', '当前页']" />
+            </row>
+          </section>
+
+          <!-- sidebar -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">sidebar / sidebar-item / sidebar-section（见左侧面板）</onevra:text>
+          </section>
+        </column>
+
+        <!-- ==================== Tab 1: 文本输入 ==================== -->
+        <column v-else-if="tab == 1" gap="16">
+          <onevra:text font-size="20">文本输入</onevra:text>
+          <divider />
+
+          <!-- text-box -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">text-box（文本输入框）</onevra:text>
+            <column gap="8" padding="8">
+              <onevra:text-box v-model="textBoxValue" placeholder="单行输入…" @submit="onSubmit" />
+              <onevra:text-box v-model="textBoxValue" placeholder="多行文本框" :lines="3" />
+              <onevra:text-box value="只读文本内容" readonly />
+              <onevra:text>当前值: {{ textBoxValue }}</onevra:text>
+            </column>
+          </section>
+
+          <!-- tag-input -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">tag-input（标签输入）</onevra:text>
+            <column gap="8" padding="8">
+              <onevra:tag-input v-model="tagInputValue" placeholder="输入后回车添加标签" />
+            </column>
+          </section>
+
+          <!-- text -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">text（文本显示）</onevra:text>
+            <column gap="4" padding="8">
+              <onevra:text font-size="24">大标题文字</onevra:text>
+              <onevra:text font-size="16">普通文字</onevra:text>
+              <onevra:text color="text-muted">次要文字（text-muted 色）</onevra:text>
+              <onevra:text color="accent">强调色文字</onevra:text>
+              <onevra:text>这是一段较长的文本，用于测试单行截断效果，当内容超出容器宽度时应该显示省略号。</onevra:text>
+            </column>
+          </section>
+
+          <!-- rich-text -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">rich-text（富文本）</onevra:text>
+            <row padding="8">
+              <onevra:rich-text>
+                <span>普通文字 </span>
+                <span bold>粗体 </span>
+                <span italic>斜体 </span>
+                <span color="accent">强调色 </span>
+                <span color="danger">危险色</span>
+              </onevra:rich-text>
+            </row>
+          </section>
+        </column>
+
+        <!-- ==================== Tab 2: 选择与数值 ==================== -->
+        <column v-else-if="tab == 2" gap="16">
+          <onevra:text font-size="20">选择与数值</onevra:text>
+          <divider />
+
+          <!-- checkbox -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">checkbox（复选框）</onevra:text>
+            <column gap="8" padding="8">
+              <onevra:checkbox v-model="checkboxValue" label="同意条款" />
+              <onevra:checkbox v-model="checkboxValue" label="接收通知" />
+              <onevra:text>当前值: {{ checkboxValue }}</onevra:text>
+            </column>
+          </section>
+
+          <!-- switch -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">switch（开关）</onevra:text>
+            <column gap="8" padding="8">
+              <switch v-model="switchValue" label="启用通知" />
+              <switch v-model="switchValue" label="隐藏标签" hide-label />
+            </column>
+          </section>
+
+          <!-- radio -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">radio（单选按钮）</onevra:text>
+            <column gap="8" padding="8">
+              <onevra:radio v-model="radioValue" value="light" label="浅色模式" />
+              <onevra:radio v-model="radioValue" value="dark" label="深色模式" />
+              <onevra:radio v-model="radioValue" value="auto" label="跟随系统" />
+              <onevra:text>当前选择: {{ radioValue }}</onevra:text>
+            </column>
+          </section>
+
+          <!-- select -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">select（下拉选择）</onevra:text>
+            <column gap="8" padding="8">
+              <onevra:select v-model="selectValue" :options="['低', '中', '高']" />
+              <onevra:text>当前选择: {{ selectValue }}</onevra:text>
+            </column>
+          </section>
+
+          <!-- native-select -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">native-select（原生选择器）</onevra:text>
+            <column gap="8" padding="8">
+              <onevra:native-select v-model="nativeSelect" :options="['低', '中', '高']" />
+              <onevra:text>当前选择: {{ nativeSelect }}</onevra:text>
+            </column>
+          </section>
+
+          <!-- number-input -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">number-input（数值输入）</onevra:text>
+            <column gap="8" padding="8">
+              <number-input v-model="numberValue" min="0" max="100" step="5" width="150" />
+              <onevra:text>当前值: {{ numberValue }}</onevra:text>
+            </column>
+          </section>
+
+          <!-- slider -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">slider（滑块）</onevra:text>
+            <column gap="8" padding="8">
+              <onevra:slider v-model="sliderValue" min="0" max="100" />
+              <onevra:text>当前值: {{ sliderValue }}</onevra:text>
+            </column>
+          </section>
+
+          <!-- rating -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">rating（评分）</onevra:text>
+            <column gap="8" padding="8">
+              <onevra:rating v-model="ratingValue" :max="5" />
+              <onevra:text>评分: {{ ratingValue }}/5</onevra:text>
+            </column>
+          </section>
+
+          <!-- calendar-picker / time-picker -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">calendar-picker / time-picker</onevra:text>
+            <row gap="16" padding="8">
+              <column gap="4">
+                <onevra:text font-size="12" color="text-muted">日期选择</onevra:text>
+                <onevra:calendar-picker v-model="dateValue" />
+              </column>
+              <column gap="4">
+                <onevra:text font-size="12" color="text-muted">时间选择</onevra:text>
+                <onevra:time-picker v-model="timeValue" />
+              </column>
+            </row>
+          </section>
+
+          <!-- color-picker / color-view -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">color-picker / color-view</onevra:text>
+            <row gap="16" padding="8">
+              <column gap="4">
+                <onevra:text font-size="12" color="text-muted">选择颜色</onevra:text>
+                <onevra:color-picker v-model="colorValue" />
+              </column>
+              <column gap="4">
+                <onevra:text font-size="12" color="text-muted">预览颜色</onevra:text>
+                <onevra:color-view v-model="colorValue" />
+              </column>
+            </row>
+          </section>
+        </column>
+
+        <!-- ==================== Tab 3: 反馈与浮层 ==================== -->
+        <column v-else-if="tab == 3" gap="16">
+          <onevra:text font-size="20">反馈与浮层</onevra:text>
+          <divider />
+
+          <!-- badge -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">badge（徽章）</onevra:text>
+            <row gap="8" padding="8">
+              <onevra:badge text="默认" />
+              <onevra:badge text="成功" variant="success" />
+              <onevra:badge text="警告" variant="warning" />
+              <onevra:badge text="危险" variant="danger" />
+              <onevra:badge text="强调" variant="accent" />
+            </row>
+          </section>
+
+          <!-- dialog -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">dialog（对话框）</onevra:text>
+            <row gap="8" padding="8">
+              <button @click="dialogOpen = true">打开对话框</button>
+              <onevra:dialog v-model="dialogOpen" label="示例对话框">
+                <column gap="12" padding="8">
+                  <onevra:text>这是一个对话框的内容区域。</onevra:text>
+                  <onevra:text color="text-muted">可以在这里放置任何组件。</onevra:text>
+                  <row gap="8">
+                    <button variant="primary" @click="onDialogConfirm">确定</button>
+                    <button @click="onDialogCancel">取消</button>
+                  </row>
+                </column>
+              </onevra:dialog>
+            </row>
+          </section>
+
+          <!-- alert-dialog -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">alert-dialog（警告对话框）</onevra:text>
+            <row gap="8" padding="8">
+              <button @click="alertDialog = true">打开警告对话框</button>
+              <onevra:alert-dialog v-model="alertDialog" title="确认操作" message="确定要执行此操作吗？此操作不可撤销。" confirm="确定" cancel="取消" @confirm="onAlertConfirm" @cancel="onAlertCancel" />
+            </row>
+          </section>
+
+          <!-- popover -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">popover（弹出框）</onevra:text>
+            <row gap="8" padding="8">
+              <onevra:popover v-model="popoverOpen">
+                <anchor>
+                  <button @click="popoverOpen = !popoverOpen">点击弹出</button>
+                </anchor>
+                <column gap="8" padding="8">
+                  <onevra:text>弹出框内容</onevra:text>
+                  <button @click="popoverOpen = false">关闭</button>
+                </column>
+              </onevra:popover>
+            </row>
+          </section>
+
+          <!-- tooltip -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">tooltip（工具提示）</onevra:text>
+            <row gap="8" padding="8">
+              <onevra:tooltip text="这是一个工具提示">
+                <anchor>
+                  <button>悬停查看提示</button>
+                </anchor>
+              </onevra:tooltip>
+            </row>
+          </section>
+
+          <!-- toasts -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">toasts（消息提示宿主）</onevra:text>
+            <row padding="8">
+              <onevra:toasts position="bottom-end" />
+              <onevra:text color="text-muted">消息提示宿主已挂载（底部右侧）</onevra:text>
+            </row>
+          </section>
+
+          <!-- progress / progress-ring -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">progress / progress-ring</onevra:text>
+            <column gap="8" padding="8">
+              <row gap="16">
+                <column gap="4" width="200">
+                  <onevra:text font-size="12" color="text-muted">进度条</onevra:text>
+                  <onevra:progress :value="progressValue" />
+                </column>
+                <column gap="4">
+                  <onevra:text font-size="12" color="text-muted">进度环</onevra:text>
+                  <onevra:progress-ring :value="progressValue" />
+                </column>
+              </row>
+              <onevra:slider v-model="progressValue" min="0" max="100" />
+              <onevra:text font-size="12" color="text-muted">拖动滑块调整进度: {{ progressValue }}%</onevra:text>
+            </column>
+          </section>
+
+          <!-- skeleton -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">skeleton（骨架屏）</onevra:text>
+            <row gap="16" padding="8">
+              <onevra:skeleton :lines="3" avatar />
+              <onevra:skeleton :lines="2" label="加载内容…" />
+            </row>
+          </section>
+
+          <!-- spinner -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">spinner（加载动画）</onevra:text>
+            <row gap="16" padding="8">
+              <column gap="4">
+                <onevra:spinner />
+                <onevra:text font-size="12" color="text-muted">ring</onevra:text>
+              </column>
+              <column gap="4">
+                <onevra:spinner variant="spokes" />
+                <onevra:text font-size="12" color="text-muted">spokes</onevra:text>
+              </column>
+            </row>
+          </section>
+
+          <!-- stepper -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">stepper（步骤条）</onevra:text>
+            <column gap="8" padding="8">
+              <onevra:stepper :steps="['步骤一', '步骤二', '步骤三', '步骤四']" :current="stepperIndex" />
+              <row gap="8">
+                <button @click="stepperPrev">上一步</button>
+                <button @click="stepperNext">下一步</button>
+              </row>
+              <onevra:text font-size="12" color="text-muted">当前步骤: {{ stepperIndex }}</onevra:text>
+            </column>
+          </section>
+        </column>
+
+        <!-- ==================== Tab 4: 布局 ==================== -->
+        <column v-else-if="tab == 4" gap="16">
+          <onevra:text font-size="20">布局</onevra:text>
+          <divider />
+
+          <!-- accordion -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">accordion（手风琴）</onevra:text>
+            <column padding="8">
+              <onevra:accordion>
+                <accordion-item label="第一组">
+                  <onevra:text>第一组内容，展示手风琴的展开/收起功能。</onevra:text>
+                </accordion-item>
+                <accordion-item label="第二组">
+                  <onevra:text>第二组内容。</onevra:text>
+                </accordion-item>
+                <accordion-item label="第三组">
+                  <onevra:text>第三组内容。</onevra:text>
+                </accordion-item>
+              </onevra:accordion>
+            </column>
+          </section>
+
+          <!-- collapsible -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">collapsible（可折叠面板）</onevra:text>
+            <column gap="8" padding="8">
+              <button @click="collapsible = !collapsible">切换折叠</button>
+              <onevra:collapsible v-model="collapsible" label="可折叠区域">
+                <column padding="8">
+                  <onevra:text>这是可折叠面板的内容，点击按钮可以切换显示/隐藏。</onevra:text>
+                </column>
+              </onevra:collapsible>
+            </column>
+          </section>
+
+          <!-- split -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">split（分割面板）</onevra:text>
+            <column padding="8">
+              <onevra:split v-model="splitPos" height="120">
+                <first>
+                  <column padding="8" fill>
+                    <onevra:text>左侧面板</onevra:text>
+                    <onevra:text font-size="12" color="text-muted">拖动中间分隔条调整比例</onevra:text>
+                  </column>
+                </first>
+                <second>
+                  <column padding="8" fill>
+                    <onevra:text>右侧面板</onevra:text>
+                    <onevra:text font-size="12" color="text-muted">当前比例: {{ splitPos }}%</onevra:text>
+                  </column>
+                </second>
+              </onevra:split>
+            </column>
+          </section>
+
+          <!-- scroll-view -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">scroll-view（滚动视图）</onevra:text>
+            <column padding="8">
+              <onevra:scroll-view height="100">
+                <column gap="4">
+                  <onevra:text v-for="i in 20">滚动内容第 {{ i }} 行</onevra:text>
+                </column>
+              </onevra:scroll-view>
+            </column>
+          </section>
+
+          <!-- scroll-edge-bar -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">scroll-edge-bar（滚动边缘栏）</onevra:text>
+            <column padding="8">
+              <onevra:scroll-edge-bar height="80">
+                <column gap="4">
+                  <onevra:text v-for="i in 15">边缘栏内容 {{ i }}</onevra:text>
+                </column>
+              </onevra:scroll-edge-bar>
+            </column>
+          </section>
+        </column>
+
+        <!-- ==================== Tab 5: 内容 ==================== -->
+        <column v-else-if="tab == 5" gap="16">
+          <onevra:text font-size="20">内容</onevra:text>
+          <divider />
+
+          <!-- avatar -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">avatar（头像）</onevra:text>
+            <row gap="8" padding="8">
+              <onevra:avatar name="张三" size="36" status="online" />
+              <onevra:avatar name="李四" size="36" status="offline" />
+              <onevra:avatar name="王五" size="36" />
+            </row>
+          </section>
+
+          <!-- image -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">image（图像）</onevra:text>
+            <row padding="8">
+              <onevra:image src="placeholder" alt="示例图像" width="120" height="80" />
+            </row>
+          </section>
+
+          <!-- image-compare -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">image-compare（图像对比）</onevra:text>
+            <column gap="8" padding="8">
+              <onevra:image-compare v-model="imageComparePos" before-label="修改前" after-label="修改后" height="100">
+                <before>
+                  <column fill background="#e74c3c" padding="8" center>
+                    <onevra:text color="#fff">Before</onevra:text>
+                  </column>
+                </before>
+                <after>
+                  <column fill background="#2ecc71" padding="8" center>
+                    <onevra:text color="#fff">After</onevra:text>
+                  </column>
+                </after>
+              </onevra:image-compare>
+            </column>
+          </section>
+
+          <!-- file-icon -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">file-icon（文件图标）</onevra:text>
+            <row gap="8" padding="8">
+              <onevra:file-icon name="report.pdf" />
+              <onevra:file-icon name="image.png" />
+              <onevra:file-icon name="code.go" />
+            </row>
+          </section>
+
+          <!-- icon -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">icon（图标）</onevra:text>
+            <row gap="8" padding="8">
+              <onevra:icon name="lucide.Search" size="24" label="搜索" />
+              <onevra:icon name="lucide.Settings" size="24" label="设置" />
+            </row>
+          </section>
+
+          <!-- list -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">list（列表）</onevra:text>
+            <column padding="8">
+              <onevra:list :count="listCount" height="120">
+                <row padding="6">
+                  <onevra:text>列表项 {{ i + 1 }}</onevra:text>
+                </row>
+              </onevra:list>
+            </column>
+          </section>
+
+          <!-- grid-view -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">grid-view（网格视图）</onevra:text>
+            <column padding="8">
+              <onevra:grid-view :count="8" min-width="60" height="60">
+                <onevra:avatar :name="'用户' + (i + 1)" size="48" />
+              </onevra:grid-view>
+            </column>
+          </section>
+
+          <!-- tree / tree-item -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">tree / tree-item（树）</onevra:text>
+            <column padding="8">
+              <onevra:tree>
+                <onevra:tree-item v-model="treeExpand" label="src">
+                  <onevra:tree-item label="main.go" />
+                  <onevra:tree-item label="util.go" />
+                </onevra:tree-item>
+                <onevra:tree-item label="README.md" />
+                <onevra:tree-item label="go.mod" />
+              </onevra:tree>
+            </column>
+          </section>
+
+          <!-- tree-virtualized -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">tree-virtualized（虚拟化树）</onevra:text>
+            <column padding="8">
+              <onevra:tree-virtualized height="120">
+                <node label="项目根目录">
+                  <node label="src" parent="项目根目录">
+                    <node label="main.go" parent="src" />
+                    <node label="utils.go" parent="src" />
+                  </node>
+                  <node label="docs" parent="项目根目录">
+                    <node label="README.md" parent="docs" />
+                  </node>
+                  <node label="go.mod" parent="项目根目录" />
+                </node>
+              </onevra:tree-virtualized>
+            </column>
+          </section>
+
+          <!-- table -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">table（表格）</onevra:text>
+            <column padding="8">
+              <onevra:table :columns="['名称', '大小', '类型']">
+                <row><onevra:text>文件A.txt</onevra:text></row>
+                <row><onevra:text>文件B.pdf</onevra:text></row>
+                <row><onevra:text>文件C.go</onevra:text></row>
+              </onevra:table>
+            </column>
+          </section>
+
+          <!-- table-virtualized -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">table-virtualized（虚拟化表格）</onevra:text>
+            <column padding="8">
+              <onevra:table-virtualized :columns="['ID', '名称', '状态']" :count="100" height="120">
+                <onevra:text>{{ row }}-{{ col }}</onevra:text>
+              </onevra:table-virtualized>
+            </column>
+          </section>
+        </column>
+
+        <!-- ==================== Tab 6: 设置面板 ==================== -->
+        <column v-else-if="tab == 6" gap="16">
+          <onevra:text font-size="20">设置面板</onevra:text>
+          <divider />
+
+          <section>
+            <onevra:text font-size="14" color="text-muted">settings（设置面板）</onevra:text>
+            <column padding="8" height="400">
+              <onevra:settings v-model="settingsTab" title="应用设置">
+                <item category="general" category-title="通用" group="startup" group-title="启动" title="开机自启">
+                  <switch v-model="switchValue" label="开机自启" />
+                </item>
+                <item category="general" category-title="通用" group="startup" group-title="启动" title="搜索">
+                  <onevra:text-box v-model="textBoxValue" placeholder="搜索设置…" />
+                </item>
+                <item category="appearance" category-title="外观" group="theme" group-title="主题" title="主题模式">
+                  <onevra:radio v-model="radioValue" value="light" label="浅色" />
+                </item>
+                <item category="appearance" category-title="外观" group="theme" group-title="主题" title="">
+                  <onevra:radio v-model="radioValue" value="dark" label="深色" />
+                </item>
+                <item category="sound" category-title="声音" group="volume" group-title="音量" title="主音量">
+                  <onevra:slider v-model="sliderValue" min="0" max="100" />
+                </item>
+              </onevra:settings>
+            </column>
+          </section>
+        </column>
+
+        <!-- ==================== Tab 7: 展示组件 ==================== -->
+        <column v-else-if="tab == 7" gap="16">
+          <onevra:text font-size="20">展示组件</onevra:text>
+          <divider />
+
+          <!-- honeycomb -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">honeycomb（蜂窝布局）</onevra:text>
+            <column padding="8" height="180">
+              <onevra:honeycomb v-model="honeycombIndex">
+                <item label="A" caption="项目 A" />
+                <item label="B" caption="项目 B" />
+                <item label="C" caption="项目 C" />
+                <item label="D" caption="项目 D" />
+                <item label="E" caption="项目 E" />
+              </onevra:honeycomb>
+            </column>
+          </section>
+
+          <!-- card-stack -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">card-stack（卡片堆叠）</onevra:text>
+            <column padding="8" height="180">
+              <onevra:card-stack label="选择偏好" left-label="不喜欢" right-label="喜欢">
+                <card label="卡片 1" />
+                <card label="卡片 2" />
+                <card label="卡片 3" />
+              </onevra:card-stack>
+            </column>
+          </section>
+
+          <!-- carousel -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">carousel（轮播）</onevra:text>
+            <column padding="8">
+              <onevra:carousel v-model="carouselIndex" label="图片轮播" slide-width="200">
+                <slide>
+                  <column fill background="#3498db" padding="16" center>
+                    <onevra:text color="#fff" font-size="18">幻灯片 1</onevra:text>
+                  </column>
+                </slide>
+                <slide>
+                  <column fill background="#e74c3c" padding="16" center>
+                    <onevra:text color="#fff" font-size="18">幻灯片 2</onevra:text>
+                  </column>
+                </slide>
+                <slide>
+                  <column fill background="#2ecc71" padding="16" center>
+                    <onevra:text color="#fff" font-size="18">幻灯片 3</onevra:text>
+                  </column>
+                </slide>
+              </onevra:carousel>
+            </column>
+          </section>
+
+          <!-- floating-button-group -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">floating-button-group（浮动按钮组）</onevra:text>
+            <column padding="8">
+              <onevra:floating-button-group label="工具栏">
+                <button label="新建" />
+                <button label="打开" />
+                <separator />
+                <button label="保存" />
+              </onevra:floating-button-group>
+            </column>
+          </section>
+
+          <!-- avatar-group -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">avatar-group（头像组）</onevra:text>
+            <row padding="8">
+              <onevra:avatar-group :max="5" size="32" overlap="0.3">
+                <member name="张三" status="online" />
+                <member name="李四" status="online" />
+                <member name="王五" status="offline" />
+                <member name="赵六" />
+                <member name="孙七" />
+                <member name="周八" />
+              </onevra:avatar-group>
+            </row>
+          </section>
+
+          <!-- pixel-grid -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">pixel-grid（像素网格背景）</onevra:text>
+            <column padding="8">
+              <onevra:pixel-grid spacing="20" major-every="5" height="100" fill>
+                <column padding="16" center>
+                  <onevra:text>网格背景上的内容</onevra:text>
+                </column>
+              </onevra:pixel-grid>
+            </column>
+          </section>
+        </column>
+
+        <!-- ==================== Tab 8: 数据可视化 ==================== -->
+        <column v-else-if="tab == 8" gap="16">
+          <onevra:text font-size="20">数据可视化</onevra:text>
+          <divider />
+
+          <!-- chart (bar) -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">chart - bar（柱状图）</onevra:text>
+            <column padding="8">
+              <onevra:chart type="bar" :labels="['一月', '二月', '三月', '四月']" label="月度收入" plot-height="120">
+                <series label="收入" :values="[30, 50, 40, 60]" />
+                <series label="支出" :values="[20, 35, 30, 45]" color="#e74c3c" />
+              </onevra:chart>
+            </column>
+          </section>
+
+          <!-- chart (line) -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">chart - line（折线图）</onevra:text>
+            <column padding="8">
+              <onevra:chart type="line" :labels="['周一', '周二', '周三', '周四', '周五']" label="每日趋势" plot-height="100">
+                <series label="访问量" :values="[120, 200, 150, 300, 250]" />
+              </onevra:chart>
+            </column>
+          </section>
+
+          <!-- chart (donut) -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">chart - donut（环形图）</onevra:text>
+            <column padding="8">
+              <onevra:chart type="donut" label="设备分布" plot-height="120">
+                <slice label="桌面" value="52" />
+                <slice label="移动" value="35" color="#718eac" />
+                <slice label="平板" value="13" color="#2ecc71" />
+              </onevra:chart>
+            </column>
+          </section>
+
+          <!-- relation-graph -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">relation-graph（关系图）</onevra:text>
+            <column padding="8">
+              <onevra:relation-graph height="180" label="社交网络">
+                <node label="用户A" group="core" :weight="5" />
+                <node label="用户B" group="core" :weight="3" />
+                <node label="用户C" group="edge" :weight="2" />
+                <node label="用户D" group="edge" :weight="1" />
+                <edge source="用户A" target="用户B" />
+                <edge source="用户A" target="用户C" />
+                <edge source="用户B" target="用户D" />
+              </onevra:relation-graph>
+            </column>
+          </section>
+
+          <!-- tree-graph -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">tree-graph（矩形树图）</onevra:text>
+            <column padding="8">
+              <onevra:tree-graph height="120" label="磁盘使用">
+                <node label="系统" :value="40" />
+                <node label="应用" :value="30" />
+                <node label="文档" :value="20" />
+                <node label="其他" :value="10" />
+              </onevra:tree-graph>
+            </column>
+          </section>
+
+          <!-- flow-graph -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">flow-graph（流程图）</onevra:text>
+            <column padding="8">
+              <onevra:flow-graph height="180" label="工作流程">
+                <node label="开始" description="流程入口" />
+                <node label="处理" description="数据处理" />
+                <node label="审核" description="质量检查" />
+                <node label="结束" description="流程完成" />
+                <edge source="开始" target="处理" />
+                <edge source="处理" target="审核" />
+                <edge source="审核" target="结束" />
+              </onevra:flow-graph>
+            </column>
+          </section>
+        </column>
+
+        <!-- ==================== Tab 9: 交互与背景 ==================== -->
+        <column v-else-if="tab == 9" gap="16">
+          <onevra:text font-size="20">交互与背景</onevra:text>
+          <divider />
+
+          <!-- command-palette -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">command-palette（命令面板）</onevra:text>
+            <column padding="8" height="200">
+              <onevra:command-palette placeholder="搜索命令…">
+                <item title="新建文件" description="创建新文件" shortcut="Ctrl+N" />
+                <item title="打开文件" description="打开已有文件" shortcut="Ctrl+O" />
+                <item title="保存" description="保存当前文件" shortcut="Ctrl+S" />
+                <item title="搜索" description="全局搜索" shortcut="Ctrl+F" />
+                <item title="设置" description="打开设置面板" shortcut="Ctrl+," />
+              </onevra:command-palette>
+            </column>
+          </section>
+
+          <!-- conversation -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">conversation（对话视图）</onevra:text>
+            <column padding="8">
+              <onevra:conversation height="180">
+                <column gap="8" padding="8">
+                  <column background="surface" padding="8" radius="8" width="300">
+                    <onevra:text>你好，请帮我分析一下数据。</onevra:text>
+                    <onevra:text font-size="11" color="text-muted">用户</onevra:text>
+                  </column>
+                  <column background="accent" padding="8" radius="8" width="350">
+                    <onevra:text color="#fff">好的，我来帮您分析。根据数据显示，整体趋势是上升的。</onevra:text>
+                    <onevra:text font-size="11" color="#fff" opacity="0.7">助手</onevra:text>
+                  </column>
+                  <column background="surface" padding="8" radius="8" width="250">
+                    <onevra:text>能详细说说吗？</onevra:text>
+                    <onevra:text font-size="11" color="text-muted">用户</onevra:text>
+                  </column>
+                  <column background="accent" padding="8" radius="8" width="380">
+                    <onevra:text color="#fff">当然，主要体现在用户增长、收入提升和留存率改善三个方面。</onevra:text>
+                    <onevra:text font-size="11" color="#fff" opacity="0.7">助手</onevra:text>
+                  </column>
+                </column>
+              </onevra:conversation>
+            </column>
+          </section>
+
+          <!-- gesture -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">gesture（手势识别容器）</onevra:text>
+            <column padding="8">
+              <onevra:gesture height="100" fill>
+                <column fill center background="surface" padding="8">
+                  <onevra:text>在此区域尝试手势操作</onevra:text>
+                  <onevra:text font-size="12" color="text-muted">支持平移（pan）和缩放（zoom）</onevra:text>
+                </column>
+              </onevra:gesture>
+            </column>
+          </section>
+
+          <!-- shader-background -->
+          <section>
+            <onevra:text font-size="14" color="text-muted">shader-background（着色器背景）</onevra:text>
+            <column padding="8">
+              <onevra:shader-background height="120">
+                <column fill center padding="16">
+                  <onevra:text font-size="16">着色器背景上的内容</onevra:text>
+                  <onevra:text font-size="12" color="text-muted">GPU 渲染的动态背景</onevra:text>
+                </column>
+              </onevra:shader-background>
+            </column>
+          </section>
+        </column>
+
+      </onevra:scroll-view>
+    </column>
+  </row>
+</template>
