@@ -2,6 +2,14 @@
 
 onevra 组件的 mygo-dsl 扩展库，提供 onevra UI 框架的声明式 DSL 映射。
 
+📖 **文档站**：<https://xuejike.github.io/mygo-dsl-onevra/>（本地开发：`pnpm install && pnpm docs:dev`）
+
+相关项目：[mygo](https://github.com/egoist/mygo)（Go 桌面 UI 框架）· [onevra](https://github.com/oneo-me/onevra)（组件库）· [mygo-dsl](https://xuejike.github.io/mygo-dsl/)（模板 DSL）
+
+📖 **文档站**：<https://xuejike.github.io/mygo-dsl-onevra/>（本地预览：`pnpm install && pnpm docs:dev`）
+
+相关项目：[mygo](https://github.com/egoist/mygo)（UI 框架）· [onevra](https://github.com/oneo-me/onevra)（组件库）· [mygo-dsl](https://xuejike.github.io/mygo-dsl/)（DSL 核心）
+
 ## 安装
 
 ```bash
@@ -108,6 +116,36 @@ import _ "github.com/xuejike/mygo-dsl-onevra"
 | `table` | 表格 |
 | `table-virtualized` | 虚拟化表格 |
 
+### 设置与展示（第二批）
+
+| 标签 | 说明 |
+|------|------|
+| `settings` | 设置页（`<item>` 子节点声明设置项，支持搜索/分类/分组） |
+| `honeycomb` | 蜂窝布局（`<item>` 子节点，v-model 绑定选中 ID） |
+| `card-stack` | 卡片堆叠（`<card>` 子节点，@decide/@undo/@reset） |
+| `carousel` | 轮播（`<slide>` 子节点，v-model 绑定当前页，interval 自动播放） |
+| `floating-button-group` | 浮动按钮组（`<button>`/`<separator>` 子节点，@click 携带 ID） |
+| `avatar-group` | 头像组（`<member>` 子节点，max 折叠溢出） |
+| `pixel-grid` | 像素网格背景容器 |
+
+### 数据可视化（第二批）
+
+| 标签 | 说明 |
+|------|------|
+| `chart` | 图表（type: bar/line/area/stacked-bar 用 `<series>`；donut/bubble/split-bar 用 `<slice>`） |
+| `relation-graph` | 力导向关系图（`<node>`/`<edge>` 子节点，@open） |
+| `tree-graph` | 矩形树图（`<node>` 子节点用 parent 组装层级，@open） |
+| `flow-graph` | 流程图（`<node>`/`<edge>` 子节点，v-model 绑定选中，@select/@open） |
+
+### 交互与背景（第二批）
+
+| 标签 | 说明 |
+|------|------|
+| `command-palette` | 命令面板（`<item>` 子节点；dialog 属性 + v-model 以对话框呈现，@activate） |
+| `conversation` | 对话视图（有界高度滚动容器，自动跟随最新） |
+| `gesture` | 手势容器（@pan 携带 dx/dy，@zoom 携带倍率） |
+| `shader-background` | 着色器背景（GPU 环境背景，子节点渲染其上） |
+
 ## compat 包
 
 `compat` 子包提供与核心库同名标签的自动覆盖。导入即可生效：
@@ -125,26 +163,6 @@ onevra 组件使用 onevra 内置主题。如需自定义，可通过 `dsl.Regis
 ## 属性隔离
 
 当使用 `onevra:tabs` 等标签时，只能使用 onevra 版本支持的属性。如果误用核心库专有属性（如 `underline`），加载时会报错并提示可用属性。
-
-## 第二批组件（暂未实现）
-
-以下组件属于后续批次，使用时会提示"后续批次"：
-
-- `settings` - 设置页
-- `honeycomb` - 蜂窝布局
-- `card-stack` - 卡片堆叠
-- `carousel` - 轮播
-- `floating-button-group` - 浮动按钮组
-- `avatar-group` - 头像组
-- `pixel-grid` - 像素网格
-- `chart` - 图表
-- `relation-graph` - 关系图
-- `tree-graph` - 树图
-- `flow-graph` - 流程图
-- `command-palette` - 命令面板
-- `gesture` - 手势
-- `conversation` - 对话
-- `shader-background` - 着色器背景
 
 ## 许可证
 
