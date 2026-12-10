@@ -65,7 +65,12 @@ func ImageCompareSpec() ext.Spec {
 		Models: []ext.Model{{Type: ext.ModelFloat}},
 		Slots:  []string{"before", "after"},
 		Render: func(c *ui.Context, n *ext.Node) {
-			position := n.ModelPtr().(*float32)
+			// ModelFloat 绑定为 *float64，上游 ImageCompare 需要 *float32：桥接并回写
+			model, _ := n.ModelPtr().(*float64)
+			pos := float32(50)
+			if model != nil {
+				pos = float32(*model)
+			}
 			orientation := n.Str("orientation")
 			beforeLabel := n.Str("before-label")
 			afterLabel := n.Str("after-label")
@@ -92,7 +97,10 @@ func ImageCompareSpec() ext.Spec {
 			if after != nil {
 				afterFn = after
 			}
-			components.ImageCompare(c, position, beforeFn, afterFn, opts)
+			components.ImageCompare(c, &pos, beforeFn, afterFn, opts)
+			if model != nil {
+				*model = float64(pos)
+			}
 		},
 	}
 }
@@ -190,7 +198,7 @@ func TreeItemSpec() ext.Spec {
 		Render: func(c *ui.Context, n *ext.Node) {
 			label := n.Str("label")
 			selected := n.Bool("selected")
-			open := n.ModelPtr().(*bool)
+			open := boolPtr(n)
 			components.TreeItem(c, label, open, selected, func() {
 				if n.Children != nil {
 					n.Children()

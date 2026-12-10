@@ -8,6 +8,61 @@ import (
 	"github.com/xuejike/mygo-dsl/dsl/ext"
 )
 
+// boolPtr 返回 v-model 的 *bool；未绑定时返回帧内临时指针，
+// 避免上游组件对 nil 解引用或断言 panic。
+func boolPtr(n *ext.Node) *bool {
+	if p, ok := n.ModelPtr().(*bool); ok && p != nil {
+		return p
+	}
+	tmp := false
+	return &tmp
+}
+
+// strPtr 返回 v-model 的 *string；未绑定时返回帧内临时指针。
+func strPtr(n *ext.Node) *string {
+	if p, ok := n.ModelPtr().(*string); ok && p != nil {
+		return p
+	}
+	tmp := ""
+	return &tmp
+}
+
+// float64Ptr 返回 v-model 的 *float64；未绑定时返回帧内临时指针。
+func float64Ptr(n *ext.Node) *float64 {
+	if p, ok := n.ModelPtr().(*float64); ok && p != nil {
+		return p
+	}
+	tmp := 0.0
+	return &tmp
+}
+
+// intPtr 返回 v-model 的 *int；未绑定时返回帧内临时指针。
+func intPtr(n *ext.Node) *int {
+	if p, ok := n.ModelPtr().(*int); ok && p != nil {
+		return p
+	}
+	tmp := 0
+	return &tmp
+}
+
+// timePtr 返回 v-model 的 *time.Time；未绑定时返回帧内临时指针。
+func timePtr(n *ext.Node) *time.Time {
+	if p, ok := n.ModelPtr().(*time.Time); ok && p != nil {
+		return p
+	}
+	tmp := time.Time{}
+	return &tmp
+}
+
+// colorPtr 返回 v-model 的 *ui.Color；未绑定时返回帧内临时指针。
+func colorPtr(n *ext.Node) *ui.Color {
+	if p, ok := n.ModelPtr().(*ui.Color); ok && p != nil {
+		return p
+	}
+	tmp := ui.Color{}
+	return &tmp
+}
+
 // CheckboxSpec onevra 复选框。
 func CheckboxSpec() ext.Spec {
 	return ext.Spec{
@@ -18,9 +73,7 @@ func CheckboxSpec() ext.Spec {
 		},
 		Models: []ext.Model{{Type: ext.ModelBool}},
 		Render: func(c *ui.Context, n *ext.Node) {
-			label := n.Str("label")
-			checked := n.ModelPtr().(*bool)
-			components.Checkbox(c, checked, label)
+			components.Checkbox(c, boolPtr(n), n.Str("label"))
 		},
 	}
 }
@@ -36,10 +89,7 @@ func RadioSpec() ext.Spec {
 		},
 		Models: []ext.Model{{Type: ext.ModelString}},
 		Render: func(c *ui.Context, n *ext.Node) {
-			value := n.Str("value")
-			label := n.Str("label")
-			selected := n.ModelPtr().(*string)
-			components.Radio(c, selected, value, label)
+			components.Radio(c, strPtr(n), n.Str("value"), n.Str("label"))
 		},
 	}
 }
@@ -54,8 +104,7 @@ func SelectSpec() ext.Spec {
 		},
 		Models: []ext.Model{{Type: ext.ModelString}},
 		Render: func(c *ui.Context, n *ext.Node) {
-			selected := n.ModelPtr().(*string)
-			parts := components.Select(c, selected)
+			parts := components.Select(c, strPtr(n))
 			// 渲染选项
 			options := n.Strings("options")
 			parts.Popup(func(panel ui.Element) {
@@ -81,10 +130,7 @@ func SliderSpec() ext.Spec {
 		},
 		Models: []ext.Model{{Type: ext.ModelFloat}},
 		Render: func(c *ui.Context, n *ext.Node) {
-			value := n.ModelPtr().(*float64)
-			lo := n.Float("min")
-			hi := n.Float("max")
-			components.Slider(c, value, lo, hi)
+			components.Slider(c, float64Ptr(n), n.Float("min"), n.Float("max"))
 		},
 	}
 }
@@ -99,12 +145,11 @@ func RatingSpec() ext.Spec {
 		},
 		Models: []ext.Model{{Type: ext.ModelInt}},
 		Render: func(c *ui.Context, n *ext.Node) {
-			value := n.ModelPtr().(*int)
 			max := n.Int("max")
 			if max == 0 {
 				max = 5
 			}
-			components.Rating(c, value, max)
+			components.Rating(c, intPtr(n), max)
 		},
 	}
 }
@@ -116,8 +161,7 @@ func CalendarSpec() ext.Spec {
 		Constructor: "Calendar",
 		Models:      []ext.Model{{Type: ext.ModelTime}},
 		Render: func(c *ui.Context, n *ext.Node) {
-			value := n.ModelPtr().(*time.Time)
-			components.Calendar(c, value)
+			components.Calendar(c, timePtr(n))
 		},
 	}
 }
@@ -129,8 +173,7 @@ func CalendarPickerSpec() ext.Spec {
 		Constructor: "CalendarPicker",
 		Models:      []ext.Model{{Type: ext.ModelTime}},
 		Render: func(c *ui.Context, n *ext.Node) {
-			value := n.ModelPtr().(*time.Time)
-			components.CalendarPicker(c, value)
+			components.CalendarPicker(c, timePtr(n))
 		},
 	}
 }
@@ -142,8 +185,7 @@ func TimePickerSpec() ext.Spec {
 		Constructor: "TimePicker",
 		Models:      []ext.Model{{Type: ext.ModelTime}},
 		Render: func(c *ui.Context, n *ext.Node) {
-			value := n.ModelPtr().(*time.Time)
-			components.TimePicker(c, value)
+			components.TimePicker(c, timePtr(n))
 		},
 	}
 }
@@ -155,8 +197,7 @@ func ColorPickerSpec() ext.Spec {
 		Constructor: "ColorPicker",
 		Models:      []ext.Model{{Type: ext.ModelColor}},
 		Render: func(c *ui.Context, n *ext.Node) {
-			value := n.ModelPtr().(*ui.Color)
-			components.ColorPicker(c, value)
+			components.ColorPicker(c, colorPtr(n))
 		},
 	}
 }
@@ -168,8 +209,7 @@ func ColorViewSpec() ext.Spec {
 		Constructor: "ColorView",
 		Models:      []ext.Model{{Type: ext.ModelColor}},
 		Render: func(c *ui.Context, n *ext.Node) {
-			value := n.ModelPtr().(*ui.Color)
-			components.ColorView(c, value)
+			components.ColorView(c, colorPtr(n))
 		},
 	}
 }

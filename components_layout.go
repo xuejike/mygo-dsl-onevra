@@ -41,7 +41,7 @@ func CollapsibleSpec() ext.Spec {
 		Models: []ext.Model{{Type: ext.ModelBool}},
 		Render: func(c *ui.Context, n *ext.Node) {
 			label := n.Str("label")
-			open := n.ModelPtr().(*bool)
+			open := boolPtr(n)
 			arrowPos := n.Str("arrow-position")
 			opts := components.CollapsibleOptions{}
 			switch arrowPos {
@@ -72,7 +72,12 @@ func SplitSpec() ext.Spec {
 		Models: []ext.Model{{Type: ext.ModelFloat}},
 		Slots:  []string{"first", "second"},
 		Render: func(c *ui.Context, n *ext.Node) {
-			size := n.ModelPtr().(*float32)
+			// ModelFloat 绑定为 *float64，上游 Split 需要 *float32：桥接并回写
+			model, _ := n.ModelPtr().(*float64)
+			var size float32
+			if model != nil {
+				size = float32(*model)
+			}
 			vertical := n.Bool("vertical")
 			firstMin := n.Float("first-min")
 			secondMin := n.Float("second-min")
@@ -96,7 +101,10 @@ func SplitSpec() ext.Spec {
 			if second != nil {
 				secondFn = second
 			}
-			components.Split(c, size, firstFn, secondFn, opts)
+			components.Split(c, &size, firstFn, secondFn, opts)
+			if model != nil {
+				*model = float64(size)
+			}
 		},
 	}
 }

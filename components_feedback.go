@@ -48,7 +48,7 @@ func DialogSpec() ext.Spec {
 		},
 		Models: []ext.Model{{Type: ext.ModelBool}},
 		Render: func(c *ui.Context, n *ext.Node) {
-			open := n.ModelPtr().(*bool)
+			open := boolPtr(n)
 			label := n.Str("label")
 			opts := components.DialogOptions{
 				Label: label,
@@ -74,8 +74,9 @@ func AlertDialogSpec() ext.Spec {
 			{Name: "cancel", Type: ext.String},
 		},
 		Models: []ext.Model{{Type: ext.ModelBool}},
+		Events: []string{"confirm", "cancel"},
 		Render: func(c *ui.Context, n *ext.Node) {
-			open := n.ModelPtr().(*bool)
+			open := boolPtr(n)
 			title := n.Str("title")
 			message := n.Str("message")
 			confirm := n.Str("confirm")
@@ -87,12 +88,17 @@ func AlertDialogSpec() ext.Spec {
 				cancel = "取消"
 			}
 			opts := components.AlertDialogOptions{
-				Title:          title,
-				Message:        message,
-				ConfirmLabel:   confirm,
-				CancelLabel:    cancel,
+				Title:        title,
+				Message:      message,
+				ConfirmLabel: confirm,
+				CancelLabel:  cancel,
 			}
-			components.AlertDialog(c, open, opts)
+			switch components.AlertDialog(c, open, opts) {
+			case components.DialogConfirmed:
+				n.Emit("confirm")
+			case components.DialogCancelled:
+				n.Emit("cancel")
+			}
 		},
 	}
 }
@@ -105,7 +111,7 @@ func PopoverSpec() ext.Spec {
 		Slots:       []string{"anchor"},
 		Models:      []ext.Model{{Type: ext.ModelBool}},
 		Render: func(c *ui.Context, n *ext.Node) {
-			open := n.ModelPtr().(*bool)
+			open := boolPtr(n)
 			anchorChildren := n.SlotChildren("anchor")
 			if len(anchorChildren) == 0 {
 				return
