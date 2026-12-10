@@ -133,10 +133,20 @@ func IconSpec() ext.Spec {
 		Render: func(c *ui.Context, n *ext.Node) {
 			name := n.Str("name")
 			if name == "" {
+				// 无名称时渲染空占位
+				ui.Box(c).Size(16, 16)
 				return
 			}
-			svg := n.SVG("", name)
+			// 安全获取 SVG 资源，不存在时渲染占位
+			var svg *ui.SVG
+			func() {
+				defer func() { recover() }()
+				svg = n.SVG("", name)
+			}()
 			if svg == nil {
+				// 资源不存在时渲染占位框
+				t := c.Theme()
+				ui.Box(c).Size(16, 16).Radius(2).Background(t.Border)
 				return
 			}
 			el := components.Icon(c, svg)

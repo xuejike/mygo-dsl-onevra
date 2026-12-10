@@ -119,7 +119,11 @@ func HoldToConfirmSpec() ext.Spec {
 				tmp := false
 				ptr = &tmp
 			}
-			components.HoldToConfirm(c, ptr, n.Str("label"))
+			ctrl := components.HoldToConfirm(c, ptr, n.Str("label"))
+			// 长按完成时触发 confirm 事件
+			if ctrl.Changed() && n.HasEvent("confirm") {
+				n.Emit("confirm")
+			}
 		},
 	}
 }
@@ -204,13 +208,20 @@ func ContextMenuSpec() ext.Spec {
 		Events:    []string{"select"},
 		Render: func(c *ui.Context, n *ext.Node) {
 			// anchor 槽渲染为触发区域
-			anchorFn := n.Slot("anchor")
-			if anchorFn == nil {
+			anchorChildren := n.SlotChildren("anchor")
+			if len(anchorChildren) == 0 {
 				return
 			}
-			// 用 Box 包裹 anchor 内容作为触发元素
-			// 实际实现需要更复杂的处理
-			components.ContextMenu(c, ui.Box(c), func(m *components.Menu) {
+			// 渲染 anchor 内容为触发元素
+			anchor := ui.Box(c)
+			anchor.Children(func() {
+				for _, ch := range anchorChildren {
+					if ch.Render != nil {
+						ch.Render()
+					}
+				}
+			})
+			components.ContextMenu(c, anchor, func(m *components.Menu) {
 				for _, ch := range n.OrderedChildren {
 					switch ch.Tag {
 					case "menu-item":

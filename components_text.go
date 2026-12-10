@@ -14,6 +14,9 @@ func TextBoxSpec() ext.Spec {
 		Props: []ext.Prop{
 			{Name: "multiline", Type: ext.Bool},
 			{Name: "read-only", Type: ext.Bool},
+			{Name: "placeholder", Type: ext.String},
+			{Name: "lines", Type: ext.Int},
+			{Name: "password", Type: ext.Bool},
 			{Name: "padding", Type: ext.FloatList},
 			{Name: "gap", Type: ext.Float},
 			{Name: "grow", Type: ext.Float},
@@ -43,6 +46,16 @@ func TextBoxSpec() ext.Spec {
 				ReadOnly:  n.Bool("read-only"),
 			}
 			el := components.TextBox(c, ptr, opts)
+			// 应用额外属性
+			if ph := n.Str("placeholder"); ph != "" {
+				el.Placeholder(ph)
+			}
+			if lines := n.Int("lines"); lines > 0 {
+				el.Lines(lines, lines)
+			}
+			if n.Bool("password") {
+				el.Password()
+			}
 			n.Layout(el)
 			if n.HasEvent("change") {
 				el.OnChange(func() { n.Emit("change") })
@@ -95,6 +108,11 @@ func TextSpec() ext.Spec {
 		Tag:         "text",
 		Constructor: "Text",
 		Props: []ext.Prop{
+			{Name: "font-size", Type: ext.Float},
+			{Name: "color", Type: ext.Color},
+			{Name: "bold", Type: ext.Bool},
+			{Name: "italic", Type: ext.Bool},
+			{Name: "single-line", Type: ext.Bool},
 			{Name: "padding", Type: ext.FloatList},
 			{Name: "gap", Type: ext.Float},
 			{Name: "grow", Type: ext.Float},
@@ -109,7 +127,23 @@ func TextSpec() ext.Spec {
 			{Name: "hidden", Type: ext.Bool},
 		},
 		Render: func(c *ui.Context, n *ext.Node) {
-			components.Text(c, n.Text)
+			el := components.Text(c, n.Text)
+			if fs := n.Float("font-size"); fs > 0 {
+				el.FontSize(float32(fs))
+			}
+			if color := n.Color("color"); color != (ui.Color{}) {
+				el.TextColor(color)
+			}
+			if n.Bool("bold") {
+				el.Bold()
+			}
+			if n.Bool("italic") {
+				el.Italic()
+			}
+			if n.Bool("single-line") {
+				el.SingleLine()
+			}
+			n.Layout(el.Element)
 		},
 	}
 }
